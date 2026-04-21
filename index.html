@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Math Motion Kids</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="app-header">
+    <h1>Math Motion Kids</h1>
+    <p>Learn math using your hand gestures with real-time camera magic.</p>
+  </header>
+
+  <main class="app-main">
+    <section class="camera-panel card">
+      <div class="panel-title-row">
+        <h2>Camera + Hand Tracking</h2>
+        <span id="trackingStatus" class="pill neutral">Idle</span>
+      </div>
+
+      <div class="video-stage">
+        <video id="video" playsinline muted></video>
+        <canvas id="outputCanvas"></canvas>
+        <div id="gestureBadge" class="gesture-badge">Gesture: --</div>
+      </div>
+
+      <div class="camera-controls">
+        <label for="cameraSelect">Camera:</label>
+        <select id="cameraSelect"></select>
+        <button id="refreshCamerasBtn" type="button">Refresh Cameras</button>
+        <button id="startCameraBtn" type="button">Start Camera</button>
+        <button id="stopCameraBtn" type="button">Stop Camera</button>
+      </div>
+      <p class="hint">Tip: Hold a gesture steady for ~1 second to confirm input.</p>
+    </section>
+
+    <section class="game-panel card">
+      <div class="panel-title-row">
+        <h2>Math Adventure</h2>
+        <span id="modeBadge" class="pill info">Game Mode</span>
+      </div>
+
+      <div class="tabs">
+        <button id="gameModeBtn" class="tab active" type="button">Game</button>
+        <button id="calcModeBtn" class="tab" type="button">Calculator</button>
+        <button id="voiceToggleBtn" class="tab" type="button">Voice: On</button>
+      </div>
+
+      <div id="gameView">
+        <div class="row">
+          <label for="difficultySelect">Difficulty:</label>
+          <select id="difficultySelect">
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+          <button id="newQuestionBtn" type="button">New Question</button>
+        </div>
+
+        <div id="questionCard" class="question-card">
+          <span id="questionText">Press "New Question" to begin!</span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat"><span>Score</span><strong id="scoreValue">0</strong></div>
+          <div class="stat"><span>High Score</span><strong id="highScoreValue">0</strong></div>
+          <div class="stat"><span>Level</span><strong id="levelValue">1</strong></div>
+          <div class="stat"><span>Streak</span><strong id="streakValue">0</strong></div>
+          <div class="stat"><span>Best Streak</span><strong id="bestStreakValue">0</strong></div>
+          <div class="stat"><span>Accuracy</span><strong id="accuracyValue">0%</strong></div>
+          <div class="stat"><span>Time Left</span><strong id="timeValue">--</strong></div>
+        </div>
+        <div id="achievementRack" class="achievement-rack"></div>
+      </div>
+
+      <div id="calcView" class="hidden">
+        <div class="calc-box">
+          <div class="calc-row"><span>First Number</span><strong id="calcA">--</strong></div>
+          <div class="calc-row"><span>Operator (1:+ 2:- 3:* 4:/)</span><strong id="calcOp">--</strong></div>
+          <div class="calc-row"><span>Second Number</span><strong id="calcB">--</strong></div>
+          <div class="calc-row result"><span>Result</span><strong id="calcResult">--</strong></div>
+        </div>
+        <div class="row">
+          <button id="calcResetBtn" type="button">Reset Calculator</button>
+        </div>
+      </div>
+
+      <div id="eventFeed" class="event-feed"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    Built for kids to enjoy math with hands, camera, and playful interaction.
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
